@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Website mit Checkliste – Code Green</title>
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('cg-theme'))||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="style.css"></head>
+<body data-p="projekte" style="--h:175"><main class="wrap pj">
+<nav class="tabs" aria-label="Projekte"><a href="index.html#projekte">Übersicht</a><a href="projekt-1.html">1 · Video</a><a href="projekt-2.html" class=on aria-current=page>2 · Website</a><a href="projekt-3.html">3 · Green Bistro</a><a href="projekt-4.html">4 · Flyer</a></nav><section class="pjh"><i class="bn" aria-hidden="true">2</i><span class="k">Projekt 2</span><h1>Website mit Checkliste</h1><p class="lead">Die Umwelt-Website von Dantone, Pinzi und Trentin. Hier ist ihre Checkliste zum Abhaken.</p><ul class="chips"><li>Dantone</li><li>Pinzi</li><li>Trentin</li></ul></section><section class="c"><h2>Checkliste</h2><p id="clp"></p><div class="pr"><i id="clb"></i></div><ul class="cl" id="cl"></ul><p id="cle" style="color:var(--mu)">Die Punkte der Checkliste folgen.</p><a class="b dl" href="https://matthiasdantone-3ds.github.io/Umwelt-schutz/" target="_blank" rel="noopener">Zur Original-Website</a></section>
+<div class="pn"><a href="projekt-1.html">Zurück: Projekt 1</a><a href="projekt-3.html">Weiter: Projekt 3</a></div>
+</main><script src="main.js"></script><script>
+const CHECK=[]; /* Hier die Punkte der Checkliste eintragen, z. B. "Licht ausschalten" */
+const K='cg-check',st=store.get(K,{}),ul=$('#cl');
+ul.innerHTML=CHECK.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}><span>${t}</span></label></li>`).join('');
+$('#cle').hidden=CHECK.length>0;
+function upd(){const n=$$('#cl input:checked').length;$('#clp').textContent=CHECK.length?`${n} von ${CHECK.length} erledigt`:'';$('#clb').style.width=CHECK.length?n/CHECK.length*100+'%':'0'}
+ul.addEventListener('change',e=>{st[e.target.dataset.i]=e.target.checked;store.set(K,st);upd()});upd();
+</script></body></html>
