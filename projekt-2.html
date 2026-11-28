@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Checkliste – Code Green</title>
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('cg-theme'))||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+<style>
+.ck{--ac:hsl(var(--h,175) 60% 38%);--acl:hsl(var(--h,175) 60% 45% / .14)}
+:root[data-theme="dark"] .ck{--ac:hsl(var(--h,175) 55% 55%);--acl:hsl(var(--h,175) 55% 55% / .16)}
+.ck-top{display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;margin:.5rem 0 1.5rem}
+.ring{--p:0;width:96px;height:96px;border-radius:50%;flex:none;display:grid;place-items:center;
+ background:conic-gradient(var(--ac) calc(var(--p)*1%),color-mix(in srgb,currentColor 12%,transparent) 0);transition:background .3s}
+.ring b{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:1.35rem;
+ background:var(--bg,Canvas);color:inherit}
+.ck-msg{flex:1;min-width:200px}
+.ck-msg strong{display:block;font-size:1.1rem}
+.ck-msg span{color:var(--mu)}
+.grp{margin:0 0 1.25rem;padding:1rem 1.1rem;border-radius:16px;border:1px solid color-mix(in srgb,currentColor 14%,transparent);
+ background:color-mix(in srgb,currentColor 3%,transparent)}
+.grp.done{border-color:var(--ac);background:var(--acl)}
+.grp header{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem}
+.grp h3{margin:0;font-size:1.05rem;flex:1}
+.grp .e{font-size:1.5rem;line-height:1}
+.grp .n{font-size:.85rem;color:var(--mu);white-space:nowrap}
+.grp .hint{margin:0 0 .6rem;color:var(--mu);font-size:.92rem}
+.ck-list{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.ck-list label{display:flex;gap:.7rem;align-items:flex-start;padding:.6rem .7rem;border-radius:10px;cursor:pointer;transition:background .15s}
+.ck-list label:hover{background:var(--acl)}
+.ck-list input{width:1.2rem;height:1.2rem;margin-top:.15rem;flex:none;accent-color:var(--ac)}
+.ck-list label:has(input:checked) span{color:var(--mu);text-decoration:line-through;text-decoration-color:var(--ac)}
+.ck-foot{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+.ck-foot button{font:inherit;cursor:pointer;padding:.55rem 1rem;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);background:none;color:inherit}
+.ck-foot button:hover{border-color:var(--ac);color:var(--ac)}
+.ck-foot small{color:var(--mu)}
+</style></head>
+<body data-p="projekte" style="--h:175"><main class="wrap pj">
+<nav class="tabs" aria-label="Projekte"><a href="index.html#projekte">Übersicht</a><a href="projekt-1.html">1 · Video</a><a href="projekt-2.html" class=on aria-current=page>2 · Checkliste</a><a href="projekt-3.html">3 · Green Bistro</a><a href="projekt-4.html">4 · Flyer</a></nav>
+<section class="pjh"><i class="bn" aria-hidden="true">2</i><span class="k">Projekt 2</span><h1>Umwelt-Checkliste</h1><p class="lead">Kleine Gewohnheiten im Schulalltag und auf dem Schulweg machen einen großen Unterschied. Hake ab, was du schon machst – und such dir eine neue Aufgabe für diese Woche aus.</p><ul class="chips"><li>Dantone</li><li>Pinzi</li><li>Trentin</li></ul></section>
+
+<section class="c ck"><h2>Mein Umwelt-Check</h2>
+<div class="ck-top">
+ <div class="ring" id="ring" role="img" aria-label="Fortschritt"><b id="pct">0 %</b></div>
+ <div class="ck-msg"><strong id="clm">Los geht's!</strong><span id="clp"></span></div>
+</div>
+<div id="cl"></div>
+<div class="ck-foot"><button type="button" id="rst">Alles zurücksetzen</button><small>Dein Fortschritt wird nur in deinem Browser gespeichert.</small></div>
+</section>
+
+<div class="pn"><a href="projekt-1.html">Zurück: Projekt 1</a><a href="projekt-3.html">Weiter: Projekt 3</a></div>
+</main><script src="main.js"></script><script>
+const GROUPS=[
+ {e:'🚰',t:'Wasser sparen',h:'Sauberes Trinkwasser ist kostbar.',i:[
+  'Ich drehe den Wasserhahn beim Zähneputzen zu.',
+  'Ich lasse beim Händewaschen kein Wasser unnötig laufen.',
+  'Ich melde tropfende Wasserhähne meiner Lehrerin oder meinem Lehrer.']},
+ {e:'♻️',t:'Müll trennen & reparieren',h:'Noch besser als recyceln: gar nicht erst wegwerfen.',i:[
+  'Ich trenne Papier, Plastik, Bioabfall und Restmüll richtig.',
+  'Ich benutze Brotdose und Trinkflasche immer wieder.',
+  'Ich repariere Dinge, statt sie gleich wegzuwerfen.']},
+ {e:'💡',t:'Strom sparen',h:'Weniger Strom bedeutet weniger Treibhausgase.',i:[
+  'Ich schalte das Licht aus, wenn ich den Raum verlasse.',
+  'Ich nutze tagsüber das natürliche Sonnenlicht.',
+  'Ich fahre Computer und Beamer herunter, wenn ich sie nicht brauche.']},
+ {e:'🚲',t:'Zu Fuß oder mit dem Rad',h:'Keine Abgase, dafür frische Luft und Bewegung.',i:[
+  'Ich gehe zu Fuß oder fahre mit dem Fahrrad zur Schule.',
+  'Ich gehe den Schulweg gemeinsam mit Freunden.']},
+ {e:'🚌',t:'Öffentliche Verkehrsmittel',h:'Viele Menschen in einem Bus ersetzen viele Autos.',i:[
+  'Ich nehme Bus oder Zug, wenn mein Schulweg weit ist.',
+  'Ich bilde Fahrgemeinschaften, wenn kein Bus fährt.']}
+];
+const K='cg-check2',st=store.get(K,{});
+let idx=0;
+$('#cl').innerHTML=GROUPS.map((g,gi)=>`<section class="grp" data-g="${gi}"><header><span class="e" aria-hidden="true">${g.e}</span><h3>${g.t}</h3><span class="n"></span></header><p class="hint">${g.h}</p><ul class="ck-list">${g.i.map(t=>{const k=idx++;return `<li><label><input type="checkbox" data-i="${k}" ${st[k]?'checked':''}><span>${t}</span></label></li>`}).join('')}</ul></section>`).join('');
+const TOTAL=idx;
+function upd(){
+ const n=$$('#cl input:checked').length,p=Math.round(n/TOTAL*100);
+ $('#ring').style.setProperty('--p',p);$('#pct').textContent=p+' %';
+ $('#clp').textContent=`${n} von ${TOTAL} Aufgaben erledigt`;
+ $('#clm').textContent=p===100?'Super – du bist ein Umwelt-Profi! 🌍':p>=60?'Fast geschafft, weiter so!':p>=20?'Guter Start – jeder Haken zählt.':'Los geht\'s! Jeder Haken zählt.';
+ $$('.grp').forEach(s=>{const a=$$('input',s),c=a.filter(x=>x.checked).length;s.querySelector('.n').textContent=`${c}/${a.length}`;s.classList.toggle('done',c===a.length)});
+}
+$('#cl').addEventListener('change',e=>{if(!e.target.matches('input'))return;st[e.target.dataset.i]=e.target.checked;store.set(K,st);upd()});
+$('#rst').addEventListener('click',()=>{if(!confirm('Alle Haken wirklich zurücksetzen?'))return;$$('#cl input').forEach(x=>{x.checked=false;delete st[x.dataset.i]});store.set(K,st);upd()});
+upd();
+</script></body></html>
