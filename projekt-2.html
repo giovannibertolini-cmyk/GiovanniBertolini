@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Projekt 2 – Code Green</title>
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('cg-theme'))||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="style.css"></head>
+<body data-p="projekte" style="--h:175"><main class="wrap pj">
+<a class="back" href="index.html#projekte">Alle Projekte</a>
+<h1>Projekt 2</h1>
+<p class="lead"><b>Website mit Umwelt-Checkliste</b><br>Die Website des Teams Dantone, Pinzi und Trentin. Hier findest du die Checkliste daraus zum Abhaken.</p>
+<div class="two"><section class="c"><h2>Checkliste</h2><p id="clp"></p><div class="pr"><i id="clb"></i></div><ul class="cl" id="cl"></ul>
+<p id="cle" style="color:var(--mu)">Die Punkte der Checkliste folgen.</p></section><section class="c"><h2>Team</h2><ul class="tm"><li>Dantone</li><li>Pinzi</li><li>Trentin</li></ul></section></div>
+<a class="b g dl" href="https://matthiasdantone-3ds.github.io/Umwelt-schutz/" target="_blank" rel="noopener">Zur Original-Website</a>
+<script>
+const CHECK=[]; /* Hier die Punkte der Checkliste eintragen, z. B. "Licht ausschalten" */
+const K='cg-check',st=store.get(K,{});const ul=$('#cl');
+ul.innerHTML=CHECK.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}><span>${t}</span></label></li>`).join('');
+$('#cle').hidden=CHECK.length>0;
+function upd(){const n=$$('#cl input:checked').length;$('#clp').textContent=CHECK.length?`${n} von ${CHECK.length} erledigt`:'';$('#clb').style.width=CHECK.length?n/CHECK.length*100+'%':'0'}
+ul.addEventListener('change',e=>{st[e.target.dataset.i]=e.target.checked;store.set(K,st);upd()});upd();
+</script>
+<div class="pn"><a href="projekt-1.html">Projekt 1</a><a href="projekt-3.html">Projekt 3</a></div>
+</main><script src="main.js"></script></body></html>
