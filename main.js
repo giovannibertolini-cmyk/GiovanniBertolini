@@ -17,7 +17,7 @@ const khBox=$('#kh');
 if(khBox){
   let last='',cur_='',pinTxt='',link='',open_=false;const btn=$('#khA');
   const fmt=p=>p.replace(/(\d{3})(?=\d)/g,'$1 ');
-  const label=()=>{btn.textContent=open_?(pinTxt?'Code: '+fmt(pinTxt)+'  ·  Jetzt beitreten →':'Jetzt beitreten →'):'Kahoot-Code anzeigen'};
+  const label=()=>{const pe=$('#khPin');pe.hidden=!(open_&&pinTxt);pe.textContent=pinTxt?fmt(pinTxt):'';btn.textContent=open_?'Jetzt auf Kahoot beitreten →':'Kahoot-PIN anzeigen'};
   const show=(s,h,p,pin,lnk)=>{
     khBox.dataset.s=s;$('#khH').textContent=h;$('#khP').textContent=p;$('#khL').textContent=s==='on'?'Live jetzt':'Live-Quiz';
     const key=pin+'|'+lnk;if(key!==cur_){cur_=key;open_=false}
@@ -27,12 +27,15 @@ if(khBox){
     const pin=String(d.pin||'').replace(/\D/g,''),title=String(d.title||'Kahoot-Quiz').slice(0,80);
     let lnk=String(d.link||'').trim();
     if(!/^https:\/\/(www\.)?kahoot\.(it|com)\//i.test(lnk))lnk=pin?'https://kahoot.it/?pin='+pin:'';
-    if(d.active&&lnk)show('on',title,'Tippe auf den Button: Der Code erscheint im Button, tippe nochmal und du kommst direkt zum Kahoot.',pin,lnk);
+    if(d.active&&lnk)show('on',title,'Tippe auf den Button, um den PIN zu sehen. Mit einem zweiten Tipp kommst du direkt zum Kahoot.',pin,lnk);
     else show('off','Gerade läuft kein Quiz','Schau später wieder vorbei – sobald ein Kahoot startet, erscheint hier der Button.','','')};
+  const src=()=>/^DEIN-/.test(KH.user)?[KH.file]:[`https://raw.githubusercontent.com/${KH.user}/${KH.repo}/${KH.branch}/${KH.file}`,KH.file];
   const load=async()=>{
-    try{
-      const r=await fetch(`https://raw.githubusercontent.com/${KH.user}/${KH.repo}/${KH.branch}/${KH.file}?t=${Date.now()}`,{cache:'no-store'});
-      if(!r.ok)throw 0;const t=await r.text();if(t===last)return;last=t;apply(JSON.parse(t))
-    }catch(e){if(!last)show('off','Quiz momentan nicht erreichbar','Bitte versuche es später noch einmal.','','')}};
+    for(const u of src()){
+      try{
+        const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});
+        if(!r.ok)continue;const t=await r.text();if(t===last)return;const d=JSON.parse(t);last=t;apply(d);return
+      }catch(e){}}
+    if(!last)show('off','Quiz momentan nicht erreichbar','Bitte versuche es später noch einmal.','','')};
   load();setInterval(()=>{if(!document.hidden)load()},KH.every);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})}
