@@ -15,19 +15,20 @@ s+=`<path class="tr" pathLength="1" style="--d:${d}s" d="M200 ${y}H${x1}L${x2} $
 const KH={user:'DEIN-GITHUB-NAME',repo:'DEIN-REPO',branch:'main',file:'kahoot.json',every:20000};
 const khBox=$('#kh');
 if(khBox){
-  let last='';
-  const show=(s,h,p,pin,link)=>{
-    khBox.dataset.s=s;$('#khH').textContent=h;$('#khP').textContent=p;
-    const pe=$('#khPin'),a=$('#khA');
-    pe.hidden=!pin;pe.textContent=pin?pin.replace(/(\d{3})(?=\d)/g,'$1 '):'';
-    a.hidden=!link;if(link)a.href=link;
-    $('#khL').textContent=s==='on'?'Live jetzt':'Live-Quiz'};
+  let last='',cur_='',pinTxt='',link='',open_=false;const btn=$('#khA');
+  const fmt=p=>p.replace(/(\d{3})(?=\d)/g,'$1 ');
+  const label=()=>{btn.textContent=open_?(pinTxt?'Code: '+fmt(pinTxt)+'  ·  Jetzt beitreten →':'Jetzt beitreten →'):'Kahoot-Code anzeigen'};
+  const show=(s,h,p,pin,lnk)=>{
+    khBox.dataset.s=s;$('#khH').textContent=h;$('#khP').textContent=p;$('#khL').textContent=s==='on'?'Live jetzt':'Live-Quiz';
+    const key=pin+'|'+lnk;if(key!==cur_){cur_=key;open_=false}
+    pinTxt=pin;link=lnk;btn.hidden=!lnk;label()};
+  btn.onclick=()=>{if(!open_){open_=true;label()}else if(link)window.open(link,'_blank','noopener')};
   const apply=d=>{
     const pin=String(d.pin||'').replace(/\D/g,''),title=String(d.title||'Kahoot-Quiz').slice(0,80);
-    let link=String(d.link||'').trim();
-    if(!/^https:\/\/(www\.)?kahoot\.(it|com)\//i.test(link))link=pin?'https://kahoot.it/?pin='+pin:'';
-    if(d.active&&(pin||link))show('on',title,'Gib den PIN auf kahoot.it ein oder tippe auf den Button.',pin,link);
-    else show('off','Gerade läuft kein Quiz','Schau später wieder vorbei – hier erscheint der PIN, sobald ein Kahoot startet.','','')};
+    let lnk=String(d.link||'').trim();
+    if(!/^https:\/\/(www\.)?kahoot\.(it|com)\//i.test(lnk))lnk=pin?'https://kahoot.it/?pin='+pin:'';
+    if(d.active&&lnk)show('on',title,'Tippe auf den Button: Der Code erscheint im Button, tippe nochmal und du kommst direkt zum Kahoot.',pin,lnk);
+    else show('off','Gerade läuft kein Quiz','Schau später wieder vorbei – sobald ein Kahoot startet, erscheint hier der Button.','','')};
   const load=async()=>{
     try{
       const r=await fetch(`https://raw.githubusercontent.com/${KH.user}/${KH.repo}/${KH.branch}/${KH.file}?t=${Date.now()}`,{cache:'no-store'});
