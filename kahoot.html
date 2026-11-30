@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kahoot – Code Green</title>
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('cg-theme'))||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="style.css"></head>
+<body data-p="kahoot"><main class="wrap pj" style="--h:140">
+<a class="back" href="index.html#kahoot">← Zurück</a>
+<h1>Kahoot</h1>
+<p class="lead">Öffne kahoot.it und gib diesen PIN ein – oder tippe direkt auf den Button.</p>
+<div class="kh">
+  <div class="kh-t"><span class="kh-dot" aria-hidden="true"></span><span>Game-PIN</span></div>
+  <div class="kh-pin" id="pin"></div>
+  <p id="info"></p>
+  <a class="b kh-b" id="join" href="https://kahoot.it" target="_blank" rel="noopener">Auf Kahoot beitreten →</a>
+</div>
+</main><script src="main.js"></script>
+<script>
+/* >>> HIER DEN KAHOOT-PIN EINTRAGEN (nur Zahlen). Leer lassen = kein Quiz aktiv. <<< */
+const PIN='123456';
+
+const p=PIN.replace(/\D/g,'');
+if(p){$('#pin').textContent=p.replace(/(\d{3})(?=\d)/g,'$1 ');$('#join').href='https://kahoot.it/?pin='+p;$('#info').textContent='Viel Erfolg beim Quiz!'}
+else{$('#pin').textContent='–';$('#info').textContent='Gerade läuft kein Quiz. Schau später wieder vorbei.';$('#join').hidden=true}
+</script></body></html>
