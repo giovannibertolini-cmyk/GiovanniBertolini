@@ -1,4 +1,3 @@
-
 :root{--bg:#f1f8f3;--tx:#0f2418;--mu:#4d6656;--ac:#12803c;--ac2:#2fcf79;--b1:#14803c;--b2:#23b862;--on:#fff;--gl:rgba(255,255,255,.72);--bd:rgba(16,60,35,.13);--dot:rgba(20,128,60,.2);--sh:0 12px 40px rgba(20,90,50,.14);--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;color-scheme:light}
 :root[data-theme=dark]{--bg:#050f0a;--tx:#e6f6ec;--mu:#8fb09c;--ac:#3fe08a;--ac2:#17a85a;--b1:#3fe08a;--b2:#1fb868;--on:#03160b;--gl:rgba(14,36,24,.62);--bd:rgba(120,255,180,.13);--dot:rgba(63,224,138,.18);--sh:0 12px 40px rgba(0,0,0,.55);color-scheme:dark}
 *{box-sizing:border-box;margin:0}
@@ -107,12 +106,13 @@ img.media{background:var(--gl);height:auto}
 @media(max-width:760px){.pg{grid-template-columns:1fr}.bn{font-size:8rem;right:14px;top:-14px}.pjh{padding:28px 22px}.h{padding-left:22px;padding-right:22px}}
 @media(max-width:760px){.ib{margin-left:auto}.pn a{flex:1;text-align:center}}
 /* Kahoot live */
-.kh-w{margin-bottom:60px}
-.kh{position:relative;overflow:hidden;text-align:center;padding:34px 26px;border-radius:26px;background:var(--gl);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bd);box-shadow:var(--sh)}
+.kh-w{margin-bottom:90px}
+.kh{position:relative;overflow:hidden;text-align:center;padding:36px 26px 44px;border-radius:26px;background:var(--gl);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bd);box-shadow:var(--sh)}
 .kh[data-s=on]{border-color:var(--ac);background:linear-gradient(135deg,color-mix(in srgb,var(--ac2) 22%,transparent),var(--gl) 75%)}
 .kh-t{display:inline-flex;align-items:center;gap:8px;padding:4px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--gl);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
 .kh-dot{width:10px;height:10px;border-radius:50%;background:var(--mu)}
 .kh[data-s=on] .kh-dot{background:#e5383b;animation:kp 1.2s ease-in-out infinite}
 @keyframes kp{50%{transform:scale(1.6);opacity:.5}}
 .kh h2{margin-bottom:4px}.kh p{color:var(--mu);margin:4px auto 14px;max-width:520px}
-.kh-pin{font:700 clamp(2.6rem,9vw,4.6rem)/1 var(--serif);letter-spacing:.08em;color:var(--ac);margin:6px 0 20px;font-variant-numeric:tabular-nums}
+.kh-b{margin-top:22px;margin-bottom:4px;font-size:1.05rem;padding:15px 30px;max-width:100%;white-space:normal;font-variant-numeric:tabular-nums}
+.band{margin-top:10px}
