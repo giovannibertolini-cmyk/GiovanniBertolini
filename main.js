@@ -12,7 +12,9 @@ const sc=()=>$('#hdr').classList.toggle('sc',scrollY>20);addEventListener('scrol
 const LF=$('#leaf');if(LF){let s='';for(let i=0;i<5;i++){const y=130+i*58,dx=48-i*5;[1,-1].forEach(g=>{const x1=200+g*dx,x2=x1+g*22,y2=y-22,d=+(1+i*.18+(g<0?.08:0)).toFixed(2);
 s+=`<path class="tr" pathLength="1" style="--d:${d}s" d="M200 ${y}H${x1}L${x2} ${y2}"/><circle class="nd" style="--d:${(d+1).toFixed(2)}s" cx="${x2}" cy="${y2}" r="5"/>`})}LF.insertAdjacentHTML('beforeend',s)}
 /* Kahoot live von GitHub: Datei kahoot.json im Repository bearbeiten, die Seite aktualisiert sich selbst */
-const KH={user:'DEIN-GITHUB-NAME',repo:'DEIN-REPO',branch:'main',file:'kahoot.json',every:20000};
+const KH={user:'DEIN-GITHUB-NAME',repo:'DEIN-REPO',branch:'main',file:'kahoot.json',every:20000,
+  /* Notfall-PIN: wird benutzt, wenn kahoot.json nicht geladen werden kann (z. B. Seite per Doppelklick geöffnet) */
+  fallback:{active:true,title:'Umwelt-Quiz',pin:'123456'}};
 const khBox=$('#kh');
 if(khBox){
   let last='',cur_='',pinTxt='',link='',open_=false;const btn=$('#khA');
@@ -36,6 +38,6 @@ if(khBox){
         const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});
         if(!r.ok)continue;const t=await r.text();if(t===last)return;const d=JSON.parse(t);last=t;apply(d);return
       }catch(e){}}
-    if(!last)show('off','Quiz momentan nicht erreichbar','Bitte versuche es später noch einmal.','','')};
+    if(!last)apply(KH.fallback)};
   load();setInterval(()=>{if(!document.hidden)load()},KH.every);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})}
