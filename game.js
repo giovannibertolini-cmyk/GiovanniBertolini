@@ -1,3 +1,4 @@
+
 /* Effekte */
 const cv=$('#fx'),cx=cv.getContext('2d');let P=[],fxRaf=0;
 function fit(){cv.width=innerWidth;cv.height=innerHeight}fit();addEventListener('resize',fit);
@@ -10,7 +11,8 @@ function tickFx(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l>0);
 function pop(x,y,t,c){const d=document.createElement('div');d.className='pop';d.textContent=t;d.style.cssText=`left:${x}px;top:${y}px;color:${c}`;document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
 /* Spiel */
 const BIN=[['Elektro','#f5a300'],['Papier','#2b8be6'],['Plastik','#ff7a1a'],['Bio','#2fb35a'],['Restmüll','#7a8691']];
-const POOL=[['Batterie',0],['Kabel',0],['Festplatte',0],['Altes Handy',0],['Zeitung',1],['Karton',1],['Flasche',2],['Becher',2],['Bananenschale',3],['Laub',3],['Apfelrest',3],['Zigarette',4],['Müllsack',4]];
+const POOL=[['Batterie',0,'🔋'],['Kabel',0,'🔌'],['Festplatte',0,'💽'],['Altes Handy',0,'📱'],['Zeitung',1,'📰'],['Karton',1,'📦'],['Flasche',2,'🧴'],['Becher',2,'🥤'],['Bananenschale',3,'🍌'],['Laub',3,'🍂'],['Apfelrest',3,'🍎'],['Zigarette',4,'🚬'],['Müllsack',4,'🛍️']];
+const ITEM_COLORS=['#8e5bd9','#e0508f','#14b8c4','#5a5fd6','#9a6b3f'];
 const BADGES=[['Eco-Rookie','Erstes Spiel beendet'],['Recycling-Meister','90 % Genauigkeit'],['Eco-Warrior','Alle Gegenstände geschafft'],['Flammenmeister','Serie von 8']];
 const TOTAL=25,arena=$('#arena'),ov=$('#ov');let G={run:false,items:[]},AW=0,AH=0,gRaf=0;
 $('#bins').innerHTML=BIN.map((b,i)=>`<div class="bin" data-i="${i}" style="--c:${b[1]}">${b[0]}</div>`).join('');
@@ -20,7 +22,7 @@ function startGame(){cancelAnimationFrame(gRaf);$$('.it').forEach(e=>e.remove())
   G={run:true,items:[],score:0,streak:0,max:0,lives:3,spawned:0,ok:0,bad:0,miss:0,lvl:1,sp:.3,last:performance.now(),d:null};
   ov.className='ov off';hud();gRaf=requestAnimationFrame(loop)}
 function hud(){const l=Math.max(G.lives,0);$('#hS').textContent='Punkte: '+G.score;$('#hC').textContent=`Serie ${G.streak} · x${mult()}`;$('#hL').textContent=`Leben: ${l}/3`;$('#hV').textContent='Level '+G.lvl;$('#hP').style.width=(G.ok+G.bad+G.miss)/TOTAL*100+'%'}
-function spawn(){const p=POOL[Math.random()*POOL.length|0],el=document.createElement('div');el.className='it';el.style.setProperty('--c',BIN[p[1]][1]);el.textContent=p[0];
+function spawn(){const p=POOL[Math.random()*POOL.length|0],el=document.createElement('div');el.className='it';el.style.setProperty('--c',ITEM_COLORS[Math.random()*ITEM_COLORS.length|0]);el.textContent=p[2]+' '+p[0];
   arena.appendChild(el);const wd=el.offsetWidth,it={el,b:p[1],wd,x:Math.random()*Math.max(AW-wd,0),y:-60,v:80+Math.random()*25,r:Math.random()*30-15,w:Math.random()*30-15,ph:Math.random()*6,drag:false};
   el._it=it;G.items.push(it);G.spawned++}
 const paint=it=>it.el.style.transform=`translate3d(${it.x}px,${it.y}px,0) rotate(${it.drag?0:it.r}deg)`;
